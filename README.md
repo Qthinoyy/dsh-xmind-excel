@@ -80,13 +80,13 @@ Case recognition rules for `testcase` are documented in the bundled skill and in
 
 ## Compatibility
 
-- DSH `>=0.2.0-rc.1 <0.3.0-0` (declared as `dsh.engines.dsh`); Node.js 22+.
+- DSH `>=0.2.0-rc.1 <0.4.0-0` (declared as `dsh.engines.dsh`); Node.js 22+.
 - Host-only bundle: no UI slots, no settings fields, no client bundle.
 
 ## Development
 
 ```powershell
-node --test                 # 35 tests: parsing, four views, zip/xlsx structure, error paths, packaging
+node --test                 # 36 tests: parsing, five views, zip/xlsx structure, error paths, packaging
 node -e "import('./lib/convert.js').then(...)"   # or use the tools from a DSH session
 ```
 
@@ -117,4 +117,3 @@ Release, attribution and monetisation notes: [PUBLISHING.md](PUBLISHING.md).
 ## License
 
 MIT — see [LICENSE](LICENSE).
-

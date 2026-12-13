@@ -13,7 +13,7 @@ It ships a bundled `xmind-to-excel` skill, English/Chinese metadata, and has no 
 
 - [x] `package.json` declares `dsh.bundle.patch` pointing at `cordis.patch.yml`
 - [x] Real, working code: 36 `node:test` cases, exercised on real maps in a DSH profile
-- [x] Published on npm: `dsh-xmind-excel@1.0.6`, installed from the registry in a DSH profile
+- [x] Published on npm: `dsh-xmind-excel@1.0.7`, installed from the registry in a DSH profile
 - [x] Repository is at least one day old at submission time
 - [x] `dsh-plugin` topic on the repository
 - [x] Description states only implemented behaviour and matches the code

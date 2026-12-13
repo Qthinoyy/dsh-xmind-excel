@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 — 2026-12-13
+
+- **宿主版本区间覆盖 DSH 0.3.x**: `dsh.engines.dsh` 原为 `>=0.2.0-rc.1 <0.3.0-0`，其中 `-0` 这个预发布上界把整个 0.3.0 预发布线都排除在外（`0.3.0-0 < 0.3.0-rc.1`），所以在 DSH `0.3.0-rc.1` 上插件市场显示「确证与当前 DSH 不兼容」。区间改为 `>=0.2.0-rc.1 <0.4.0-0`。**没有任何代码改动**：插件只依赖 `node:fs` / `node:url` 与 cordis 的 `tools` 注入契约，未引用任何 `@deepseek-ai/*` 内部 API；在 `0.3.0-rc.1` 上实测 36/36 测试通过、两个工具均正常工作。
+
 ## 1.0.6 — 2026-11-24
 
 - **Result wording is opt-in again**: `results` defaults to `off`, so the QA table matches the 1.0.4 behaviour. Pass `results: "on"` to move a result-worded node into 预期结果.
@@ -45,5 +49,4 @@ First release.
 - **Packaging**: localized metadata (English, Chinese), detail documents with one feature image, original icon, bundled `xmind-to-excel` skill, MIT license, 25 `node:test` cases covering conversion, structure, packaging and attribution.
 - **Attribution and release**: `Copyright (c) 2026 欧阳秋生` in the MIT licence, `author` in the manifest, `PUBLISHING.md` with the evidence chain, `scripts/set-identity.mjs` to fill the GitHub/npm identity in one pass, and a tag-triggered GitHub Actions workflow that publishes with npm provenance.
 - **Limits**: input up to 50 MB; text structure only; rule-based case extraction.
-
 

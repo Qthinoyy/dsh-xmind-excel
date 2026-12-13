@@ -1,6 +1,6 @@
 {
   "name": "dsh-xmind-excel",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Convert XMind mind maps to Excel workbooks inside DeepSeek Harness: outline, test case, checklist and merged matrix views through two tools. Local only, no runtime dependencies.",
   "author": {
     "name": "欧阳秋生",
@@ -30,7 +30,7 @@
   ],
   "dsh": {
     "engines": {
-      "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+      "dsh": ">=0.2.0-rc.1 <0.4.0-0"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -67,4 +67,3 @@
     "url": "https://github.com/Qthinoyy/dsh-xmind-excel/issues"
   }
 }
-

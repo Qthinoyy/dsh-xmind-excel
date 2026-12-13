@@ -79,13 +79,13 @@ xmind_to_excel { input: "D:\\cases\\计算器.xmind",
 
 ## 兼容性
 
-- DSH `>=0.2.0-rc.1 <0.3.0-0`（`dsh.engines.dsh`）；Node.js 22+。
+- DSH `>=0.2.0-rc.1 <0.4.0-0`（`dsh.engines.dsh`）；Node.js 22+。
 - 纯 Host 插件：无 UI slot、无设置项、无 client bundle。
 
 ## 开发
 
 ```powershell
-node --test        # 35 项测试：解析、四种视图、zip/xlsx 结构、错误路径、打包规范
+node --test        # 36 项测试：解析、五种视图、zip/xlsx 结构、错误路径、打包规范
 ```
 
 目录结构：
@@ -115,4 +115,3 @@ test/               node:test 套件，含 XMind 2020 / XMind 8 / 清单型样�
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
-
