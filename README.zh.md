@@ -28,10 +28,10 @@
 **从 npm 安装（推荐）**：
 
 ```
-plugin_manager { action: "install_bundle", target: "dsh-xmind-excel@1.0.1" }
+plugin_manager { action: "install_bundle", target: "dsh-xmind-excel@1.0.8" }
 ```
 
-或在侧栏 **Plugins** → **Add plugin** 里填 `dsh-xmind-excel@1.0.1`。
+或在侧栏 **Plugins** → **Add plugin** 里填 `dsh-xmind-excel@1.0.8`。
 
 **从本地目录安装**（插件开发/内部分发常用）：
 
@@ -42,7 +42,7 @@ plugin_manager { action: "install_bundle", target: "dsh-xmind-excel@1.0.1" }
 **从 npm 安装**（发布之后）：
 
 ```
-plugin_manager { action: "install_bundle", target: "dsh-xmind-excel@1.0.0" }
+plugin_manager { action: "install_bundle", target: "dsh-xmind-excel@1.0.8" }
 ```
 
 关闭该 bundle 会同时移除两个工具和随包技能，profile 其它内容不受影响。
@@ -79,7 +79,7 @@ xmind_to_excel { input: "D:\\cases\\计算器.xmind",
 
 ## 兼容性
 
-- DSH `>=0.2.0-rc.1 <0.4.0-0`（`dsh.engines.dsh`）；Node.js 22+。
+- DSH `>=0.2.0-rc.1 <5.0.0-0`（顶层 `engines.dsh`；`dsh.engines.dsh` 同步保留给读取它的工具）：接受 0.2.0-rc.1、0.3.x 与 0.4.0-rc.1，拒绝 5.0.0 及以上。Node.js 22+。
 - 纯 Host 插件：无 UI slot、无设置项、无 client bundle。
 
 ## 开发

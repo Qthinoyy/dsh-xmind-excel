@@ -29,10 +29,10 @@ Two tools, four views, no runtime dependencies, no network access.
 **From npm (recommended):**
 
 ```
-plugin_manager { action: "install_bundle", target: "dsh-xmind-excel@1.0.1" }
+plugin_manager { action: "install_bundle", target: "dsh-xmind-excel@1.0.8" }
 ```
 
-Or open **Plugins** → **Add plugin** and paste `dsh-xmind-excel@1.0.1`.
+Or open **Plugins** → **Add plugin** and paste `dsh-xmind-excel@1.0.8`.
 
 **From a local directory** — the usual path for a plugin under development:
 
@@ -43,7 +43,7 @@ Or open **Plugins** → **Add plugin** and paste `dsh-xmind-excel@1.0.1`.
 **From npm** (after publishing):
 
 ```
-plugin_manager { action: "install_bundle", target: "dsh-xmind-excel@1.0.0" }
+plugin_manager { action: "install_bundle", target: "dsh-xmind-excel@1.0.8" }
 ```
 
 Turning the bundle off removes both tools and the bundled skill; nothing else in the profile changes.
@@ -80,7 +80,7 @@ Case recognition rules for `testcase` are documented in the bundled skill and in
 
 ## Compatibility
 
-- DSH `>=0.2.0-rc.1 <0.4.0-0` (declared as `dsh.engines.dsh`); Node.js 22+.
+- DSH `>=0.2.0-rc.1 <5.0.0-0` (top-level `engines.dsh`; `dsh.engines.dsh` mirrors it for tooling): accepts 0.2.0-rc.1, 0.3.x and 0.4.0-rc.1, rejects 5.0.0 and above. Node.js 22+.
 - Host-only bundle: no UI slots, no settings fields, no client bundle.
 
 ## Development

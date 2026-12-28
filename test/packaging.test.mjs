@@ -70,7 +70,8 @@ test('manifest declares the bundle patch, engines and shipped files', async () =
   assert.equal(manifest.name, 'dsh-xmind-excel')
   assert.equal(manifest.type, 'module')
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
-  assert.match(manifest.dsh.engines.dsh, /0\.2\./u)
+  assert.equal(manifest.engines.dsh, '>=0.2.0-rc.1 <5.0.0-0')
+  assert.equal(manifest.dsh.engines.dsh, manifest.engines.dsh)
   assert.match(manifest.engines.node, />=22/u)
   for (const required of ['index.js', 'lib/', 'skills/', 'locale/', 'docs/', 'cordis.patch.yml', 'icon.svg', 'README.md', 'README.zh.md', 'CHANGELOG.md', 'LICENSE']) {
     assert.ok(manifest.files.includes(required), `files must list ${required}`)

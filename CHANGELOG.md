@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.8 — 2026-12-28
+
+- **DSH 0.4.0-rc.1 compatibility (and the range now actually takes effect)**: 1.0.7 declared its range as `dsh.engines.dsh`, but DSH's compatibility check reads the top-level `engines.dsh` (verified in `@deepseek-ai/dsh-app-boot`'s `plugin-compatibility` for 0.4.0-rc.1), so 1.0.7 had no effective DSH limit. 1.0.8 adds top-level **`engines.dsh: ">=0.2.0-rc.1 <5.0.0-0"`** — a continuous range keeping the declared 0.2.0-rc.1 floor and accepting 0.3.x and 0.4.0-rc.1 under `includePrerelease`, while rejecting 5.0.0 and above. The nested `dsh.engines.dsh` is kept in sync for tooling that reads it.
+- **No runtime code change was needed**: the Host uses only `ctx.effect` (generator), `ctx.tools.register`, `ctx.inject(['skills'])`, `skills.registerProvider` and optional `ctx.logger.warn`. The 0.4.0-rc.1 runtime still provides `tools.register` and `skills.registerProvider` with matching signatures; the tool definitions' `parameters`/`output`/`execute` shape also matches. The plugin does not use `agentLoop.create` / `ctx.agents.create`, `tools.definitions` / `tools.getAll`, `agent/request-finish`, listener `prepend` shorthand, `ctx.slots`, or the timer service, so there is no API fallback to feature-detect.
+- **Verification**: full local suite 36/36 passed (packaging test updated to assert the top-level range and its nested mirror); a 0.4.0-rc.1 contract smoke loaded the plugin with a mock `ctx` and registered both tools + the bundled skill provider. `semver.satisfies` with `{ includePrerelease: true }` accepted 0.2.0-rc.1, 0.3.0-rc.1, 0.3.0, 0.4.0-rc.1 and rejected 5.0.0-rc.1 / 5.0.0.
+
 ## 1.0.7 — 2026-12-13
 
 - **宿主版本区间覆盖 DSH 0.3.x**: `dsh.engines.dsh` 原为 `>=0.2.0-rc.1 <0.3.0-0`，其中 `-0` 这个预发布上界把整个 0.3.0 预发布线都排除在外（`0.3.0-0 < 0.3.0-rc.1`），所以在 DSH `0.3.0-rc.1` 上插件市场显示「确证与当前 DSH 不兼容」。区间改为 `>=0.2.0-rc.1 <0.4.0-0`。**没有任何代码改动**：插件只依赖 `node:fs` / `node:url` 与 cordis 的 `tools` 注入契约，未引用任何 `@deepseek-ai/*` 内部 API；在 `0.3.0-rc.1` 上实测 36/36 测试通过、两个工具均正常工作。
@@ -49,4 +55,3 @@ First release.
 - **Packaging**: localized metadata (English, Chinese), detail documents with one feature image, original icon, bundled `xmind-to-excel` skill, MIT license, 25 `node:test` cases covering conversion, structure, packaging and attribution.
 - **Attribution and release**: `Copyright (c) 2026 欧阳秋生` in the MIT licence, `author` in the manifest, `PUBLISHING.md` with the evidence chain, `scripts/set-identity.mjs` to fill the GitHub/npm identity in one pass, and a tag-triggered GitHub Actions workflow that publishes with npm provenance.
 - **Limits**: input up to 50 MB; text structure only; rule-based case extraction.
-
